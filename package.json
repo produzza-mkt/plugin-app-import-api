@@ -1,0 +1,43 @@
+{
+	"name": "@mailflare/plugin-app-import-api",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./routes": "./src/routes.ts"
+	},
+	"mailflare": {
+		"id": "app-import-api",
+		"name": "Import API",
+		"description": "Operator API that brings accounts, mail, calendar, contacts and files from another provider.",
+		"kind": "app",
+		"requires": {},
+		"uses": {
+			"app-calendar": "^1.0.0",
+			"app-contacts": "^1.0.0",
+			"app-drive": "^1.0.0",
+			"app-imap": "^1.0.0"
+		},
+		"mailflare": ">=0.6.0",
+		"capabilities": [],
+		"tables": [
+			"import_audit",
+			"import_credentials",
+			"import_items"
+		],
+		"sdk": "^1.0.0",
+		"app": {
+			"href": "/import-api",
+			"menu": false,
+			"routes": [
+				"import-credentials",
+				"migration"
+			]
+		}
+	},
+	"dependencies": {
+		"@mailflare/plugin-sdk": "*"
+	},
+	"license": "AGPL-3.0-only"
+}
