@@ -283,7 +283,7 @@ test("every operation has a scope, except whoami", () => {
 	}
 });
 
-test("an account with a single sign-on subject is refused, not created unbound", async (t) => {
+test("an account with a single sign-on subject is refused while SSO is off, not created unbound", async (t) => {
 	const { env, sqlite } = await world(t);
 	const { secret } = await credential(env, ["accounts"]);
 	const res = await call(env, secret, "POST", "accounts", { json: { email: "eve@example.com", sourceKey: "google:user:e", oidcSubject: "sub-1" } });
