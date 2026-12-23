@@ -9,6 +9,7 @@
 	},
 	"mailflare": {
 		"id": "app-import-api",
+		"repository": "produzza-mkt/plugin-app-import-api",
 		"name": "Import API",
 		"description": "Operator API that brings accounts, mail, calendar, contacts and files from another provider.",
 		"kind": "app",
