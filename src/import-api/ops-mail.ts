@@ -132,7 +132,11 @@ export async function importMessage(ctx: ImportContext): Promise<Response> {
 	});
 	try {
 		await ctx.env.BUCKET.put(rawR2Key, raw, { httpMetadata: { contentType: "message/rfc822" } });
-		await storeMessageAttachments(ctx.env, id, parsed.attachments, { validate: false });
+		await storeMessageAttachments(ctx.env, id, parsed.attachments, {
+			validate: false,
+			// The attachments are read out of the stored original (Mailflare fork). A draft is edited, so it keeps its own files.
+			original: status === "draft" ? undefined : { key: rawR2Key, bytes: raw },
+		});
 		if (bool(params.get("important"))) await (await imapFlags(ctx.env))?.setKeyword(ctx.env, id, IMPORTANT, true);
 		for (const label of labels) await applyFolderLabel(db, mailbox.id, threadId, label);
 		const saved = await saveImportItem(ctx.env, { sourceKey, kind: "message", targetId: id, userId: mailbox.userId, bytes: bytes.byteLength, credentialId: ctx.auth.credential.id });
